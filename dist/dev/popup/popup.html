@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StreamShield</title>
+  <link rel="stylesheet" href="../styles/theme.css" />
+  <link rel="stylesheet" href="../styles/popup.css" />
+</head>
+<body>
+  <div id="popupRoot" class="popup-shell">
+    <header class="popup-header">
+      <div class="brand">
+        <img src="../assets/icons/icon48.png" alt="StreamShield" class="brand-icon" />
+        <div>
+          <h1 class="brand-title">StreamShield</h1>
+          <p id="masterStateLabel" class="brand-subtitle">Active &amp; monitoring</p>
+        </div>
+      </div>
+      <label class="switch switch-lg" title="Enable or disable StreamShield globally">
+        <input id="masterToggle" type="checkbox" checked aria-label="Master enable toggle" />
+        <span class="switch-track"></span>
+      </label>
+    </header>
+
+    <section class="card" aria-label="Active website and player status">
+      <div class="site-header">
+        <div class="site-meta">
+          <div id="siteName" class="site-name">Checking tab…</div>
+          <div id="siteHost" class="site-host">—</div>
+        </div>
+        <span id="adStateBadge" class="badge">
+          <span class="badge-dot"></span>
+          <span id="adStateBadgeText">Idle</span>
+        </span>
+      </div>
+
+      <div class="status-rows">
+        <div class="status-cell">
+          <div class="status-cell-label">Platform &amp; Player</div>
+          <div id="playerStatus" class="status-cell-value">Standby</div>
+        </div>
+        <div class="status-cell">
+          <div class="status-cell-label">Current Action</div>
+          <div id="actionStatus" class="status-cell-value">None</div>
+        </div>
+      </div>
+
+      <div id="platformNote" class="platform-note hidden"></div>
+
+      <div id="platformQuickRow" class="site-action-banner hidden">
+        <span id="platformToggleLabel" class="site-action-text">Enable on this platform</span>
+        <label class="switch">
+          <input id="platformToggle" type="checkbox" checked aria-label="Enable on current platform" />
+          <span class="switch-track"></span>
+        </label>
+      </div>
+
+      <div id="genericEnableRow" class="site-action-banner hidden">
+        <span class="site-action-text">Enable generic detector on this site</span>
+        <button id="enableGenericSiteBtn" type="button" class="btn btn-primary">Enable</button>
+      </div>
+    </section>
+
+    <section class="metrics-grid" aria-label="Ad handling statistics">
+      <div class="metric-card">
+        <div id="statDetected" class="metric-value">0</div>
+        <div class="metric-label">Detected</div>
+      </div>
+      <div class="metric-card">
+        <div id="statSkipped" class="metric-value">0</div>
+        <div class="metric-label">Skipped</div>
+      </div>
+      <div class="metric-card">
+        <div id="statHandledOther" class="metric-value">0</div>
+        <div class="metric-label">Muted / Fast</div>
+      </div>
+      <div class="metric-card">
+        <div id="statNotHandled" class="metric-value muted-tone">0</div>
+        <div class="metric-label">Not Handled</div>
+      </div>
+    </section>
+
+    <div class="time-saved-bar">
+      <span class="time-saved-label">Estimated time saved (est.)</span>
+      <span id="statTimeSaved" class="time-saved-value">~0s (est.)</span>
+    </div>
+
+    <div class="last-event">
+      <span class="last-event-label">Last event</span>
+      <span id="lastEventText" class="last-event-value">No ad events yet</span>
+    </div>
+
+    <section class="card quick-controls" aria-label="Quick behavior toggles">
+      <div class="control-row">
+        <div class="control-info">
+          <span class="control-title">Automatic Handling</span>
+          <span class="control-desc">Handle ads automatically when detected</span>
+        </div>
+        <label class="switch">
+          <input id="autoHandleToggle" type="checkbox" checked aria-label="Automatic handling toggle" />
+          <span class="switch-track"></span>
+        </label>
+      </div>
+
+      <div class="control-row">
+        <div class="control-info">
+          <span class="control-title">Auto-Skip Controls</span>
+          <span class="control-desc">Click accessible Skip Ad controls automatically</span>
+        </div>
+        <label class="switch">
+          <input id="autoSkipToggle" type="checkbox" checked aria-label="Auto-skip toggle" />
+          <span class="switch-track"></span>
+        </label>
+      </div>
+
+      <div class="control-row">
+        <div class="control-info">
+          <span class="control-title">Mute Fallback</span>
+          <span class="control-desc">Mute unskippable breaks and restore audio afterward</span>
+        </div>
+        <label class="switch">
+          <input id="muteFallbackToggle" type="checkbox" checked aria-label="Mute fallback toggle" />
+          <span class="switch-track"></span>
+        </label>
+      </div>
+
+      <div class="control-row">
+        <div class="control-info">
+          <span class="control-title">Ad Speed-Up</span>
+          <span class="control-desc">16x native max; 20x–30x boosts seekable non-DRM ads</span>
+        </div>
+        <select id="speedSelect" class="popup-select" aria-label="Ad speed multiplier">
+          <option value="off">Off (1x)</option>
+          <option value="2">2x</option>
+          <option value="4">4x</option>
+          <option value="8">8x</option>
+          <option value="12">12x</option>
+          <option value="16">16x</option>
+          <option value="20">20x</option>
+          <option value="25">25x</option>
+          <option value="30">30x (Max)</option>
+        </select>
+      </div>
+
+      <div class="control-row">
+        <div class="control-info">
+          <span class="control-title">Status Pill Overlay</span>
+          <span class="control-desc">Minimal player countdown indicator</span>
+        </div>
+        <label class="switch">
+          <input id="overlayToggle" type="checkbox" checked aria-label="Overlay toggle" />
+          <span class="switch-track"></span>
+        </label>
+      </div>
+    </section>
+
+    <footer class="popup-footer">
+      <button id="openSettingsBtn" type="button" class="btn">Settings</button>
+      <button id="resetStatsBtn" type="button" class="btn btn-danger-ghost">Reset Stats</button>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

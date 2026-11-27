@@ -1,0 +1,114 @@
+{
+  "manifest_version": 3,
+  "name": "StreamShield — Universal Video Ad Interruption Manager",
+  "short_name": "StreamShield",
+  "version": "1.0.0",
+  "description": "Automatically detects video advertisement interruptions and activates accessible Skip controls, mute fallback, or safe non-DRM acceleration across YouTube and streaming platforms.",
+  "icons": {
+    "16": "assets/icons/icon16.png",
+    "32": "assets/icons/icon32.png",
+    "48": "assets/icons/icon48.png",
+    "128": "assets/icons/icon128.png"
+  },
+  "action": {
+    "default_title": "StreamShield — Video Ad Interruption Manager",
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "assets/icons/icon16.png",
+      "32": "assets/icons/icon32.png",
+      "48": "assets/icons/icon48.png"
+    }
+  },
+  "options_page": "settings/settings.html",
+  "background": {
+    "service_worker": "background/service-worker.js"
+  },
+  "permissions": [
+    "storage",
+    "scripting",
+    "activeTab"
+  ],
+  "optional_permissions": [
+    "notifications"
+  ],
+  "host_permissions": [
+    "*://*.youtube.com/*",
+    "*://*.primevideo.com/*",
+    "*://*.amazon.com/gp/video/*",
+    "*://*.amazon.com/Amazon-Video/*",
+    "*://*.amazon.com/*/gp/video/*",
+    "*://*.amazon.in/gp/video/*",
+    "*://*.amazon.in/Amazon-Video/*",
+    "*://*.amazon.in/*/gp/video/*",
+    "*://*.amazon.co.uk/gp/video/*",
+    "*://*.amazon.co.uk/Amazon-Video/*",
+    "*://*.amazon.co.uk/*/gp/video/*",
+    "*://*.amazon.de/gp/video/*",
+    "*://*.amazon.de/Amazon-Video/*",
+    "*://*.amazon.de/*/gp/video/*",
+    "*://*.amazon.ca/gp/video/*",
+    "*://*.amazon.ca/Amazon-Video/*",
+    "*://*.amazon.ca/*/gp/video/*",
+    "*://*.amazon.co.jp/gp/video/*",
+    "*://*.amazon.co.jp/Amazon-Video/*",
+    "*://*.amazon.co.jp/*/gp/video/*",
+    "*://*.hotstar.com/*",
+    "*://*.jiohotstar.com/*",
+    "*://*.jiocinema.com/*",
+    "*://*.netflix.com/*",
+    "*://*.sonyliv.com/*",
+    "*://*.zee5.com/*",
+    "*://*.hulu.com/*",
+    "*://*.disneyplus.com/*"
+  ],
+  "optional_host_permissions": [
+    "https://*/*",
+    "http://*/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.youtube.com/*",
+        "*://*.primevideo.com/*",
+        "*://*.amazon.com/gp/video/*",
+        "*://*.amazon.com/Amazon-Video/*",
+        "*://*.amazon.com/*/gp/video/*",
+        "*://*.amazon.in/gp/video/*",
+        "*://*.amazon.in/Amazon-Video/*",
+        "*://*.amazon.in/*/gp/video/*",
+        "*://*.amazon.co.uk/gp/video/*",
+        "*://*.amazon.co.uk/Amazon-Video/*",
+        "*://*.amazon.co.uk/*/gp/video/*",
+        "*://*.amazon.de/gp/video/*",
+        "*://*.amazon.de/Amazon-Video/*",
+        "*://*.amazon.de/*/gp/video/*",
+        "*://*.amazon.ca/gp/video/*",
+        "*://*.amazon.ca/Amazon-Video/*",
+        "*://*.amazon.ca/*/gp/video/*",
+        "*://*.amazon.co.jp/gp/video/*",
+        "*://*.amazon.co.jp/Amazon-Video/*",
+        "*://*.amazon.co.jp/*/gp/video/*",
+        "*://*.hotstar.com/*",
+        "*://*.jiohotstar.com/*",
+        "*://*.jiocinema.com/*",
+        "*://*.netflix.com/*",
+        "*://*.sonyliv.com/*",
+        "*://*.zee5.com/*",
+        "*://*.hulu.com/*",
+        "*://*.disneyplus.com/*"
+      ],
+      "js": [
+        "content/content-entry.js"
+      ],
+      "css": [
+        "styles/overlay.css"
+      ],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none';"
+  },
+  "minimum_chrome_version": "116"
+}

@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StreamShield Settings</title>
+  <link rel="stylesheet" href="../styles/theme.css" />
+  <link rel="stylesheet" href="../styles/settings.css" />
+</head>
+
+<body>
+  <main class="settings-container">
+    <header class="page-header">
+      <div class="header-brand">
+        <img src="../assets/icons/icon128.png" alt="StreamShield" />
+        <div>
+          <h1>StreamShield Settings</h1>
+          <p>Universal Video Ad Interruption Manager &amp; Platform Capabilities</p>
+        </div>
+      </div>
+      <label class="switch switch-lg" title="Master extension enable toggle">
+        <input id="masterEnabled" type="checkbox" checked aria-label="Master enable switch" />
+        <span class="switch-track"></span>
+      </label>
+    </header>
+
+    <section class="panel">
+      <div class="panel-header">
+        <div>
+          <h2 class="panel-title">Core Handling &amp; Fallbacks</h2>
+          <p class="panel-subtitle">Priority: Accessible Skip control &rarr; Permitted speed-up (optional, non-DRM)
+            &rarr; Mute fallback &amp; playback restoration.</p>
+        </div>
+      </div>
+
+      <div class="setting-list">
+        <div class="setting-item">
+          <div>
+            <div class="setting-label">Automatic Ad Handling</div>
+            <div class="setting-help">Master toggle for automatic ad actions (turn off to detect and report ads without
+              taking action).</div>
+          </div>
+          <label class="switch">
+            <input id="autoHandle" type="checkbox" checked />
+            <span class="switch-track"></span>
+          </label>
+        </div>
+
+        <div class="setting-item">
+          <div>
+            <div class="setting-label">Automatic Skip Control Activation</div>
+            <div class="setting-help">Clicks accessible Skip Ad controls immediately when unlocked while ignoring Skip
+              Intro / Recap buttons.</div>
+          </div>
+          <label class="switch">
+            <input id="autoSkip" type="checkbox" checked />
+            <span class="switch-track"></span>
+          </label>
+        </div>
+
+        <div class="setting-item">
+          <div>
+            <div class="setting-label">Skip Activation Delay</div>
+            <div class="setting-help">Wait before activating a newly appeared Skip Ad button.</div>
+          </div>
+          <select id="skipDelayMs" class="select-input">
+            <option value="0">Instant (0 ms)</option>
+            <option value="100">Balanced (100 ms)</option>
+            <option value="250">Gentle (250 ms)</option>
+            <option value="450">Conservative (450 ms)</option>
+          </select>
+        </div>
+
+        <div class="setting-item">
+          <div>
+            <div class="setting-label">Audio Mute Fallback</div>
+            <div class="setting-help">Mutes unskippable commercial breaks and restores your exact pre-ad volume
+              afterward.</div>
+          </div>
+          <label class="switch">
+            <input id="muteFallback" type="checkbox" checked />
+            <span class="switch-track"></span>
+          </label>
+        </div>
+
+        <div class="setting-item">
+          <div>
+            <div class="setting-label">Ad Fast-Forward Speed (Non-Live VOD Ads)</div>
+            <div class="setting-help">Accelerates VOD ads natively up to Chromium's 16x playbackRate limit; selecting
+              20x–30x adds guarded forward micro-steps on seekable non-DRM ad streams and falls back to 16x if restricted.</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <select id="speedUpRate" class="select-input" aria-label="Speed-up multiplier">
+              <option value="1.5">1.5x</option>
+              <option value="2">2.0x</option>
+              <option value="2.5">2.5x</option>
+              <option value="3">3.0x</option>
+              <option value="4">4.0x</option>
+              <option value="8">8.0x</option>
+              <option value="12">12.0x</option>
+              <option value="16">16.0x</option>
+              <option value="20">20.0x (Boost)</option>
+              <option value="25">25.0x (Boost)</option>
+              <option value="30">30.0x (Max Boost)</option>
+            </select>
+            <label class="switch">
+              <input id="speedUpFallback" type="checkbox" checked />
+              <span class="switch-track"></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="setting-item">
+          <div>
+            <div class="setting-label">Minimal Status Pill Overlay</div>
+            <div class="setting-help">Shows a subtle Shadow-DOM countdown pill inside the player during ad handling.
+            </div>
+          </div>
+          <label class="switch">
+            <input id="showOverlay" type="checkbox" checked />
+            <span class="switch-track"></span>
+          </label>
+        </div>
+
+        <div class="setting-item">
+          <div>
+            <div class="setting-label">Live Stream Protection</div>
+            <div class="setting-help">Prevents modifying live-edge playback rates during live broadcasts and sports
+              streams.</div>
+          </div>
+          <label class="switch">
+            <input id="respectLiveStreams" type="checkbox" checked />
+            <span class="switch-track"></span>
+          </label>
+        </div>
+
+        <div class="setting-item">
+          <div>
+            <div class="setting-label">Desktop Skip Notifications</div>
+            <div class="setting-help">Show a silent notification when a skip is verified (requests optional
+              notifications permission).</div>
+          </div>
+          <label class="switch">
+            <input id="notificationsEnabled" type="checkbox" />
+            <span class="switch-track"></span>
+          </label>
+        </div>
+
+        <div class="setting-item">
+          <div>
+            <div class="setting-label">Diagnostic Debug Mode</div>
+            <div class="setting-help">Enables local state-machine &amp; adapter diagnostic logs below (never logs video
+              titles or personal URLs).</div>
+          </div>
+          <label class="switch">
+            <input id="debugLogging" type="checkbox" />
+            <span class="switch-track"></span>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-header">
+        <div>
+          <h2 class="panel-title">Platform Controls &amp; Documented Limitations</h2>
+          <p class="panel-subtitle">Toggle platforms independently and inspect exact supported mechanisms and technical
+            limits.</p>
+        </div>
+      </div>
+      <div id="platformGrid" class="platform-grid"></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-header">
+        <div>
+          <h2 class="panel-title">Additional Streaming Websites (Generic Adapter)</h2>
+          <p class="panel-subtitle">Grant scoped per-site permission without exposing all browsing history.</p>
+        </div>
+      </div>
+      <form id="customOriginForm" class="origin-form">
+        <input id="customOriginInput" class="text-input" type="text"
+          placeholder="e.g. tubitv.com or https://www.crunchyroll.com" />
+        <button type="submit" class="btn btn-primary">Add Website</button>
+      </form>
+      <div id="customOriginList" class="origin-list"></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-header">
+        <div>
+          <h2 class="panel-title">Verified Statistics Breakdown</h2>
+          <p class="panel-subtitle">Stored locally in Chrome Storage. Time saved is clearly estimated from pre-skip
+            remaining duration.</p>
+        </div>
+        <button id="resetStatsBtn" type="button" class="btn btn-danger-ghost">Reset All Statistics</button>
+      </div>
+
+      <table class="stats-table">
+        <thead>
+          <tr>
+            <th>Platform</th>
+            <th class="num">Detected</th>
+            <th class="num">Skipped (Verified)</th>
+            <th class="num">Muted / Fast</th>
+            <th class="num">Not Handled</th>
+            <th class="num">Est. Time Saved</th>
+          </tr>
+        </thead>
+        <tbody id="statsTableBody"></tbody>
+      </table>
+
+      <div class="privacy-note" style="margin-top:16px;">
+        <strong>Privacy First:</strong> StreamShield stores settings locally, collects zero browsing history, video
+        titles, or PII, and never contacts external servers.
+      </div>
+    </section>
+
+    <section id="debugPanel" class="panel hidden">
+      <div class="panel-header">
+        <div>
+          <h2 class="panel-title">Debug Diagnostics</h2>
+          <p class="panel-subtitle">Recent local engine &amp; service-worker diagnostic logs (active when Debug Mode is
+            enabled).</p>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button id="refreshDebugBtn" type="button" class="btn">Refresh</button>
+          <button id="clearDebugBtn" type="button" class="btn btn-danger-ghost">Clear</button>
+        </div>
+      </div>
+      <pre id="debugBox" class="debug-box">No diagnostic logs captured yet.</pre>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite">Saved</div>
+  <script src="settings.js"></script>
+</body>
+
+</html>

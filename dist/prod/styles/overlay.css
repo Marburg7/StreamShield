@@ -1,0 +1,6 @@
+/* StreamShield — Minimal Host Stylesheet for Overlay Host Container */
+.streamshield-overlay-host {
+  pointer-events: none !important;
+  user-select: none !important;
+  contain: layout style;
+}

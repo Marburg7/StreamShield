@@ -1,0 +1,35 @@
+{
+  "name": "streamshield",
+  "version": "1.0.0",
+  "description": "StreamShield — Production-grade MV3 Universal Video Ad Interruption Manager",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Marburg7/StreamSheild.git"
+  },
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs --mode=all",
+    "build:dev": "node scripts/build.mjs --mode=dev",
+    "build:prod": "node scripts/build.mjs --mode=prod",
+    "typecheck": "tsc --noEmit",
+    "icons": "python3 scripts/generate-icons.py",
+    "validate": "node scripts/validate-extension.mjs",
+    "test:unit": "vitest run tests/unit",
+    "test:integration": "vitest run tests/integration",
+    "test:browser": "vitest run tests/browser",
+    "test": "vitest run tests/unit tests/integration && vitest run tests/browser"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.0.312",
+    "esbuild": "^0.25.0",
+    "jsdom": "^26.0.0",
+    "playwright": "^1.51.0",
+    "typescript": "^5.8.0",
+    "vitest": "^3.0.0"
+  }
+}
